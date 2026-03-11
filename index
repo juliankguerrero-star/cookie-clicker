@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍪 Julian's Cookie Empire</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1e1e2f 0%, #2a2a40 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Floating particles animation */
+        .particle {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: rgba(255, 215, 0, 0.2);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: float-particle 10s infinite linear;
+        }
+
+        @keyframes float-particle {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            50% { opacity: 0.5; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        .game-wrapper {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 25px;
+            max-width: 1400px;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Left Panel - Cookie Section */
+        .cookie-panel {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 40px;
+            padding: 30px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            font-size: 2.8rem;
+            background: linear-gradient(135deg, #ffd700, #ff8c00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            letter-spacing: 2px;
+        }
+
+        .creator-tag {
+            font-size: 1.1rem;
+            color: #888;
+            margin-top: 5px;
+            letter-spacing: 3px;
+        }
+
+        .creator-tag span {
+            color: #ffd700;
+            font-weight: 600;
+        }
+
+        .cookie-display {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .cookie-count-wrapper {
+            background: linear-gradient(135deg, #2a2a40, #1e1e2f);
+            padding: 30px;
+            border-radius: 50px;
+            border: 2px solid #ffd700;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.5), 0 10px 30px rgba(255, 215, 0, 0.2);
+        }
+
+        .cookie-label {
+            color: #888;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .cookie-count {
+            font-size: 5rem;
+            font-weight: 700;
+            color: #ffd700;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+            line-height: 1;
+        }
+
+        .cookie-button-container {
+            text-align: center;
+            margin: 40px 0;
+            position: relative;
+        }
+
+        .cookie-button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.1s;
+            position: relative;
+        }
+
+        .cookie-button:active {
+            transform: scale(0.95);
+        }
+
+        .cookie-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, rgba(255,215,0,0.3) 0%, rgba(255,215,0,0) 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; transform: translate(-50%, -50%) scale(1); }
+            50% { opacity: 0.6; transform: translate(-50%, -50%) scale(1.1); }
+        }
+
+        .cookie-button img {
+            width: 220px;
+            height: 220px;
+            filter: drop-shadow(0 20px 30px rgba(255, 215, 0, 0.4));
+            animation: float 4s ease-in-out infinite;
+            position: relative;
+            z-index: 2;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(2deg); }
+        }
+
+        .click-power {
+            text-align: center;
+            font-size: 1.3rem;
+            color: #fff;
+            background: linear-gradient(135deg, #4a4a6a, #3a3a5a);
+            padding: 15px;
+            border-radius: 50px;
+            border: 1px solid #ffd700;
+        }
+
+        .click-power span {
+            color: #ffd700;
+            font-weight: 700;
+            font-size: 1.8rem;
+            margin-left: 10px;
+        }
+
+        /* Right Panel - Upgrades Section */
+        .upgrade-panel {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 40px;
+            padding: 30px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            animation: slideInRight 0.8s ease-out;
+        }
+
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .panel-title {
+            font-size: 2rem;
+            color: #fff;
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .panel-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #ffd700, transparent);
+        }
+
+        .upgrades-grid {
+            display: grid;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .upgrade-card {
+            background: linear-gradient(135deg, #2a2a40, #1e1e2f);
+            border-radius: 25px;
+            padding: 20px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .upgrade-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,215,0,0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .upgrade-card:hover::before {
+            left: 100%;
+        }
+
+        .upgrade-card:hover {
+            transform: translateY(-5px);
+            border-color: #ffd700;
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.2);
+        }
+
+        .upgrade-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .upgrade-emoji {
+            font-size: 2.5rem;
+            background: rgba(255,215,0,0.1);
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 20px;
+        }
+
+        .upgrade-info h3 {
+            color: #fff;
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+
+        .upgrade-info p {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .upgrade-stats {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            color: #ffd700;
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .price::before {
+            content: '🍪';
+            font-size: 1rem;
+            margin-right: 5px;
+        }
+
+        .owned {
+            color: #4caf50;
+            font-weight: 600;
+            background: rgba(76, 175, 80, 0.1);
+            padding: 5px 15px;
+            border-radius: 50px;
+        }
+
+        .upgrade-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: linear-gradient(135deg, #ffd700, #ff8c00);
+            color: #1e1e2f;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .upgrade-btn:hover:not(:disabled) {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.5);
+        }
+
+        .upgrade-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            background: #666;
+        }
+
+        .stats-card {
+            background: linear-gradient(135deg, #2a2a40, #1e1e2f);
+            border-radius: 25px;
+            padding: 25px;
+            margin: 20px 0;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .stats-title {
+            color: #fff;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .stat-box {
+            text-align: center;
+            background: rgba(255,255,255,0.05);
+            padding: 15px;
+            border-radius: 20px;
+        }
+
+        .stat-label {
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .stat-value {
+            color: #ffd700;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .reset-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: rgba(255, 99, 71, 0.2);
+            color: #ff6347;
+            border: 1px solid #ff6347;
+            margin-top: 10px;
+        }
+
+        .reset-btn:hover {
+            background: #ff6347;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        /* Floating numbers animation */
+        .floating-number {
+            position: absolute;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #ffd700;
+            pointer-events: none;
+            animation: floatUp 1.5s ease-out forwards;
+            z-index: 100;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        @keyframes floatUp {
+            0% { opacity: 1; transform: translateY(0) scale(1); }
+            100% { opacity: 0; transform: translateY(-100px) scale(1.5); }
+        }
+
+        /* Responsive design */
+        @media (max-width: 1000px) {
+            .game-wrapper {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="game-wrapper">
+        <!-- Left Panel - Main Cookie -->
+        <div class="cookie-panel">
+            <div class="header">
+                <h1>🍪 COOKIE EMPIRE</h1>
+                <div class="creator-tag">Made by <span>JULIAN</span> ✦</div>
+            </div>
+
+            <div class="cookie-display">
+                <div class="cookie-count-wrapper">
+                    <div class="cookie-label">TOTAL COOKIES</div>
+                    <div class="cookie-count" id="cookieCount">0</div>
+                </div>
+            </div>
+
+            <div class="cookie-button-container">
+                <div class="cookie-glow" id="cookieGlow"></div>
+                <button class="cookie-button" id="clickButton">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3CradialGradient id='glow' cx='50%25' cy='50%25' r='50%25'%3E%3Cstop offset='0%25' stop-color='%23ffd700'/%3E%3Cstop offset='100%25' stop-color='%23d2691e'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='50' r='45' fill='url(%23glow)'/%3E%3Ccircle cx='30' cy='30' r='8' fill='%23443322'/%3E%3Ccircle cx='70' cy='40' r='7' fill='%23443322'/%3E%3Ccircle cx='40' cy='70' r='8' fill='%23443322'/%3E%3Ccircle cx='65' cy='75' r='6' fill='%23443322'/%3E%3Ccircle cx='25' cy='60' r='5' fill='%23443322'/%3E%3C/svg%3E" 
+                         alt="Cookie" id="cookieImg">
+                </button>
+            </div>
+
+            <div class="click-power">
+                CLICK POWER <span id="clickPower">1</span>
+            </div>
+        </div>
+
+        <!-- Right Panel - Upgrades -->
+        <div class="upgrade-panel">
+            <h2 class="panel-title">🚀 UPGRADES</h2>
+            
+            <div class="upgrades-grid">
+                <!-- Click Upgrade -->
+                <div class="upgrade-card">
+                    <div class="upgrade-header">
+                        <div class="upgrade-emoji">🍪</div>
+                        <div class="upgrade-info">
+                            <h3>Stronger Click</h3>
+                            <p>Click power +1</p>
+                        </div>
+                    </div>
+                    <div class="upgrade-stats">
+                        <span class="price" id="priceClickUpgrade">10</span>
+                        <span class="owned" id="clickUpgradeCount">0</span>
+                    </div>
+                    <button class="upgrade-btn" onclick="buyClickUpgrade()" id="clickUpgradeBtn">BUY</button>
+                </div>
+
+                <!-- Auto Clicker -->
+                <div class="upgrade-card">
+                    <div class="upgrade-header">
+                        <div class="upgrade-emoji">🤖</div>
+                        <div class="upgrade-info">
+                            <h3>Auto Clicker</h3>
+                            <p>1 cookie/sec</p>
+                        </div>
+                    </div>
+                    <div class="upgrade-stats">
+                        <span class="price" id="priceAutoClicker">20</span>
+                        <span class="owned" id="autoClickerCount">0</span>
+                    </div>
+                    <button class="upgrade-btn" onclick="buyAutoClicker()" id="autoClickerBtn">BUY</button>
+                </div>
+
+                <!-- Cookie Factory -->
+                <div class="upgrade-card">
+                    <div class="upgrade-header">
+                        <div class="upgrade-emoji">🏭</div>
+                        <div class="upgrade-info">
+                            <h3>Cookie Factory</h3>
+                            <p>5 cookies/sec</p>
+                        </div>
+                    </div>
+                    <div class="upgrade-stats">
+                        <span class="price" id="priceFactory">100</span>
+                        <span class="owned" id="factoryCount">0</span>
+                    </div>
+                    <button class="upgrade-btn" onclick="buyFactory()" id="factoryBtn">BUY</button>
+                </div>
+            </div>
+
+            <!-- Statistics -->
+            <div class="stats-card">
+                <div class="stats-title">📊 STATISTICS</div>
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div class="stat-label">Total Baked</div>
+                        <div class="stat-value" id="totalCookies">0</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">Per Second</div>
+                        <div class="stat-value" id="cookiesPerSecond">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reset Button -->
+            <button class="reset-btn" onclick="resetGame()">
+                ⟲ RESET PROGRESS
+            </button>
+
+            <!-- Julian's signature in bottom right -->
+            <div style="text-align: center; margin-top: 15px; color: #555; font-size: 0.8rem;">
+                ✦ JULIAN'S COOKIE EMPIRE v1.0 ✦
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Game state
+        let cookies = 0;
+        let totalCookies = 0;
+        let clickPower = 1;
+        
+        // Upgrades
+        let clickUpgradeLevel = 0;
+        let autoClickerCount = 0;
+        let factoryCount = 0;
+        
+        // Prices
+        let clickUpgradePrice = 10;
+        let autoClickerPrice = 20;
+        let factoryPrice = 100;
+
+        // Floating number animation
+        function createFloatingNumber(x, y, value) {
+            const number = document.createElement('div');
+            number.className = 'floating-number';
+            number.textContent = `+${value}`;
+            number.style.left = x + 'px';
+            number.style.top = y + 'px';
+            document.body.appendChild(number);
+            
+            setTimeout(() => {
+                number.remove();
+            }, 1500);
+        }
+
+        // Click animation
+        function animateClick() {
+            const cookie = document.getElementById('cookieImg');
+            cookie.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                cookie.style.transform = 'scale(1)';
+            }, 100);
+            
+            // Glow effect
+            const glow = document.getElementById('cookieGlow');
+            glow.style.animation = 'none';
+            glow.offsetHeight;
+            glow.style.animation = 'pulse 2s infinite';
+        }
+
+        // Update display
+        function updateDisplay() {
+            document.getElementById('cookieCount').textContent = Math.floor(cookies).toLocaleString();
+            document.getElementById('clickPower').textContent = clickPower;
+            document.getElementById('totalCookies').textContent = Math.floor(totalCookies).toLocaleString();
+            
+            // Update upgrade prices
+            document.getElementById('priceClickUpgrade').textContent = clickUpgradePrice;
+            document.getElementById('priceAutoClicker').textContent = autoClickerPrice;
+            document.getElementById('priceFactory').textContent = factoryPrice;
+            
+            // Update upgrade counts
+            document.getElementById('clickUpgradeCount').textContent = `Owned: ${clickUpgradeLevel}`;
+            document.getElementById('autoClickerCount').textContent = `Owned: ${autoClickerCount}`;
+            document.getElementById('factoryCount').textContent = `Owned: ${factoryCount}`;
+            
+            // Calculate CPS
+            let cps = autoClickerCount + (factoryCount * 5);
+            document.getElementById('cookiesPerSecond').textContent = cps;
+            
+            // Enable/disable buttons
+            document.getElementById('clickUpgradeBtn').disabled = cookies < clickUpgradePrice;
+            document.getElementById('autoClickerBtn').disabled = cookies < autoClickerPrice;
+            document.getElementById('factoryBtn').disabled = cookies < factoryPrice;
+        }
+        
+        // Click the cookie
+        function clickCookie(event) {
+            cookies += clickPower;
+            totalCookies += clickPower;
+            
+            // Get click position for animation
+            const x = event.clientX;
+            const y = event.clientY;
+            createFloatingNumber(x, y, clickPower);
+            animateClick();
+            
+            updateDisplay();
+        }
+        
+        // Buy click upgrade
+        function buyClickUpgrade() {
+            if (cookies >= clickUpgradePrice) {
+                cookies -= clickUpgradePrice;
+                clickPower++;
+                clickUpgradeLevel++;
+                clickUpgradePrice = Math.floor(clickUpgradePrice * 1.5);
+                updateDisplay();
+            }
+        }
+        
+        // Buy auto clicker
+        function buyAutoClicker() {
+            if (cookies >= autoClickerPrice) {
+                cookies -= autoClickerPrice;
+                autoClickerCount++;
+                autoClickerPrice = Math.floor(autoClickerPrice * 1.6);
+                updateDisplay();
+            }
+        }
+        
+        // Buy factory
+        function buyFactory() {
+            if (cookies >= factoryPrice) {
+                cookies -= factoryPrice;
+                factoryCount++;
+                factoryPrice = Math.floor(factoryPrice * 1.7);
+                updateDisplay();
+            }
+        }
+        
+        // Reset game
+        function resetGame() {
+            if (confirm('✨ Start a new cookie empire? All progress will be lost!')) {
+                cookies = 0;
+                totalCookies = 0;
+                clickPower = 1;
+                clickUpgradeLevel = 0;
+                autoClickerCount = 0;
+                factoryCount = 0;
+                clickUpgradePrice = 10;
+                autoClickerPrice = 20;
+                factoryPrice = 100;
+                updateDisplay();
+            }
+        }
+
+        // Add click event listener
+        document.getElementById('clickButton').addEventListener('click', clickCookie);
+        
+        // Auto-generation
+        setInterval(function() {
+            let generated = autoClickerCount + (factoryCount * 5);
+            if (generated > 0) {
+                cookies += generated;
+                totalCookies += generated;
+                updateDisplay();
+            }
+        }, 1000);
+        
+        // Save game
+        function saveGame() {
+            const gameState = {
+                cookies, totalCookies, clickPower,
+                clickUpgradeLevel, autoClickerCount, factoryCount,
+                clickUpgradePrice, autoClickerPrice, factoryPrice
+            };
+            localStorage.setItem('julianCookieEmpire', JSON.stringify(gameState));
+        }
+        
+        // Load game
+        function loadGame() {
+            const saved = localStorage.getItem('julianCookieEmpire');
+            if (saved) {
+                const gameState = JSON.parse(saved);
+                cookies = gameState.cookies || 0;
+                totalCookies = gameState.totalCookies || 0;
+                clickPower = gameState.clickPower || 1;
+                clickUpgradeLevel = gameState.clickUpgradeLevel || 0;
+                autoClickerCount = gameState.autoClickerCount || 0;
+                factoryCount = gameState.factoryCount || 0;
+                clickUpgradePrice = gameState.clickUpgradePrice || 10;
+                autoClickerPrice = gameState.autoClickerPrice || 20;
+                factoryPrice = gameState.factoryPrice || 100;
+                updateDisplay();
+            }
+        }
+
+        // Create floating particles
+        function createParticles() {
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 10 + 's';
+                particle.style.width = Math.random() * 5 + 5 + 'px';
+                particle.style.height = particle.style.width;
+                document.body.appendChild(particle);
+            }
+        }
+        
+        // Auto-save
+        setInterval(saveGame, 10000);
+        window.addEventListener('beforeunload', saveGame);
+        
+        // Initialize
+        createParticles();
+        loadGame();
+        updateDisplay();
+    </script>
+</body>
+</html>
